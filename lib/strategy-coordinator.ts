@@ -461,7 +461,6 @@ export class StrategyCoordinator {
           const rawPF = parseFloat(String(ind.profitFactor ?? ind.profit_factor ?? 0))
           const pfFromPF = Number.isFinite(rawPF) && rawPF > 0 ? rawPF : conf * 2
           const pf = pfFromPF
-          if (pf < this.PF_BASE_MIN) continue
 
           entries.push({
             id: `${setKey}-${entryIdx}`,
@@ -661,7 +660,7 @@ export class StrategyCoordinator {
         // base Set with low confidence STILL promotes to Main for
         // downstream variant expansion.
         const dynamicMetrics = await this.getDynamicMetrics()
-        if (baseSet.avgProfitFactor < dynamicMetrics.main.minProfitFactor) continue
+        if (!Number.isFinite(baseSet.avgProfitFactor) || baseSet.avgProfitFactor < Math.max(this.PF_BASE_MIN, dynamicMetrics.main.minProfitFactor)) continue
       if (baseSet.avgDrawdownTime > metrics.maxDrawdownTime) continue
 
       // ── Multi-step trailing: collapse Main expansion to `default` ──
