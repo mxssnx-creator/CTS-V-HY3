@@ -340,3 +340,5 @@
 - Added high-performance sync-range coordination in `DataSyncManager` with merged coverage intervals and true missing-range detection, enabling partial backfills instead of full reloads.
 - Updated symbol data loading to fetch/store only missing market-data ranges, append range metadata, and keep incremental sync logs for faster repeated runs.
 - Integrated preset historical loading with batched symbol coordination, `DataSyncManager` range checks, per-range sync logging, and progression events for large-scale backfill visibility.
+
+- 2026-12-18 · Offline multi-timeframe research suite and cost checks in shared/cts-trend-breakout/ADAPTIVE.md. Trading defaults unchanged.
